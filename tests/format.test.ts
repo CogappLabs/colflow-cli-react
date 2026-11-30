@@ -63,6 +63,12 @@ describe('timeAgo', () => {
 		const now = Math.floor(Date.now() / 1000)
 		expect(timeAgo(now)).toBe('0s ago')
 	})
+
+	test('future timestamp reads as in-time', () => {
+		const now = Math.floor(Date.now() / 1000)
+		expect(timeAgo(now + 79240)).toBe('in 22h')
+		expect(timeAgo(now + 300)).toBe('in 5m')
+	})
 })
 
 describe('formatTimestamp', () => {

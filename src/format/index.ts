@@ -11,10 +11,13 @@ export function timeAgo(ts: number | string | null): string {
 	const secs = tsToSeconds(ts)
 	if (secs == null) return '-'
 	const diff = Math.floor(Date.now() / 1000) - secs
-	if (diff < 60) return `${diff}s ago`
-	if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-	if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-	return `${Math.floor(diff / 86400)}d ago`
+	const abs = Math.abs(diff)
+	let span: string
+	if (abs < 60) span = `${abs}s`
+	else if (abs < 3600) span = `${Math.floor(abs / 60)}m`
+	else if (abs < 86400) span = `${Math.floor(abs / 3600)}h`
+	else span = `${Math.floor(abs / 86400)}d`
+	return diff < 0 ? `in ${span}` : `${span} ago`
 }
 
 export function formatTimestamp(ts: number | string | null): string {
